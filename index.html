@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29th Avenue — Waitlist</title>
+  <!-- SEO meta tags -->
+  <meta name="description" content="29th Avenue waitlist — luxury streetwear drops. Join the waitlist, apply for modeling, and follow launch updates.">
+  <meta name="author" content="29th Avenue">
+  <meta name="theme-color" content="#FAF6EE">
+  <!-- Open Graph -->
+  <meta property="og:title" content="29th Avenue — Waitlist">
+  <meta property="og:description" content="Join the waitlist for exclusive 29th Avenue drops.">
+  <meta property="og:type" content="website">
+
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Georgia:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* Font Face Declaration */
+    @font-face {
+      font-family: 'Avengeance Heroic Avenger';
+      src: url('fonts/AVENGEANCE HEROIC AVENGER.ttf') format('truetype'),
+           url('fonts/AVENGEANCE HEROIC AVENGER.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* ----------------------
+       Color system & base
+       ---------------------- */
+    :root{
+      --cream: #FAF6EE; /* page background */
+      --black: #0b0b0b; /* primary text */
+      --gold: #c9a96a;  /* soft gold accent */
+      --muted: #7a7468; /* muted text */
+      --max-width: 1200px;
+      --transition: 300ms cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Georgia, serif;
+      background:var(--cream);
+      color:var(--black);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Container */
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    /* Hero */
+      /* Option A: slight letter spacing (uncomment to use) */
+      .tag.spaced-letters{
+        letter-spacing: 0.18em;
+        word-spacing: 0.2em;
+      }
+
+      /* Option B: spread characters evenly across the full width */
+      .tag.spaced-justify{
+        display:block;
+        text-align:justify;
+        /* keep it on one line when there's room */
+        white-space:nowrap;
+      }
+      .tag.spaced-justify::after{
+        content: '';
+        display: inline-block;
+        width: 100%;
+      }
+    .hero{
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:48px;
+      border-radius:12px;
+      background:linear-gradient(135deg, rgba(201,169,106,0.06) 0%, rgba(0,0,0,0.02) 100%);
+      position:relative;
+      overflow:hidden;
+      text-align: center;
+    }
+
+    /* subtle gold grain texture — purely decorative via radial gradients */
+    .hero:after{
+      content:"";
+      position:absolute;inset:0;
+      background-image:radial-gradient(rgba(0,0,0,0.015) 1px, transparent 1px);
+      background-size:6px 6px;
+      pointer-events:none;
+      mix-blend-mode:overlay;
+      opacity:0.35;
+    }
+
+    .hero-left{
+      flex:1;
+      min-width:220px;
+      text-align:center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+    .brand{
+      font-family: 'Avengeance Heroic Avenger', Georgia, serif;
+      font-size:46px;
+      letter-spacing:2px;
+      font-weight:normal;
+      text-align:center;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      /* keep on one line by default, allow wrap on small screens */
+      white-space: nowrap;
+    }
+    .brand-part{display:inline-block;vertical-align:middle}
+  .brand-part--gap{margin-left:8px}
+    @media (max-width:520px){
+      .brand{white-space:normal}
+      .brand-part--gap{margin-left:4px}
+    }
+    .tag{
+      color:var(--gold);
+      font-size: 24px;
+      margin: 0;
+      text-align:center;
+      max-width: 400px;
+      line-height: 1.4;
+    }
+    .subtitle{
+      color: var(--black);
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0;
+      text-align: center;
+    }
+    .join-waitlist-btn{
+      background: var(--black);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-top: 10px;
+    }
+    .join-waitlist-btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .join-waitlist-btn:active{
+      transform: translateY(0);
+    }
+
+    .hero-right{width:420px;max-width:45%;min-width:260px}
+    .card{background:rgba(255,255,255,0.6);padding:18px;border-radius:10px;backdrop-filter:blur(4px);}
+
+    /* Categories gallery */
+    .categories{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:24px;
+      margin-top:22px;
+      padding:10px;
+      width: 100%;
+    }
+    .category{
+      background:rgba(255,255,255,0.4);
+      border-radius:16px;
+      padding:24px;
+      border:1px dashed rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+      width: 100%;
+    }
+    .category:hover {
+      transform: translateY(-5px);
+    }
+    .category h4{
+      margin:0 0 20px 0;
+      font-size:22px;
+      text-align:center;
+      color:var(--black);
+      letter-spacing:1px;
+    }
+    .placeholders{
+      display:flex;
+      gap:24px;
+      justify-content:center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .placeholder{
+      flex:0 0 calc(50% - 12px);
+      max-width: 350px;
+      height:375px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fff 0%,#f3efe8 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      cursor:pointer;
+      transition:all 0.4s cubic-bezier(.2,.9,.2,1);
+      border:1px solid rgba(0,0,0,0.04);
+      overflow:hidden;
+    }
+    .placeholder img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:12px;
+      display:block;
+      transition:transform 0.5s ease, opacity 300ms ease;
+      /* Dim product images on the waitlist so visitors can't see full product details */
+      opacity: 0.08; /* adjust between 0 (invisible) and 1 (fully visible) */
+      filter: grayscale(30%);
+    }
+    .placeholder .label{
+      position:absolute;
+      left:12px;
+      bottom:12px;
+      background:rgba(11,11,11,0.75);
+      color:#fff;
+      padding:8px 16px;
+      border-radius:8px;
+      font-size:14px;
+      transform:translateY(100%);
+      transition:transform 0.3s ease;
+      backdrop-filter:blur(4px);
+    }
+
+    .placeholder:hover {
+      box-shadow:0 12px 32px rgba(201,169,106,0.15);
+      transform:translateY(-5px);
+    }
+    .placeholder:hover img {
+      transform:scale(1.05);
+    }
+    .placeholder:hover .label {
+      transform:translateY(0);
+    }
+    .placeholder:active{
+      transform:scale(0.98) translateY(-5px);
+    }
+    
+    .placeholder.selected{
+      border:2px solid var(--gold);
+      box-shadow:0 12px 32px rgba(201,169,106,0.2);
+    }
+    .placeholder.selected img {
+      transform:scale(1.02);
+    }
+
+    /* Forms */
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text],input[type=email],input[type=url],select,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid rgba(0,0,0,0.08);font:inherit}
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+
+    /* Price slider styling */
+    .slider-wrap{display:flex;align-items:center;gap:12px}
+    input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:linear-gradient(90deg,var(--gold),#e6d6a8);border-radius:6px}
+    input[type=range]:focus{outline:2px solid rgba(201,169,106,0.18)}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--black);border:3px solid var(--cream)}
+
+    /* Social icons */
+    .social-section {
+      text-align: center;
+      margin: 40px 0;
+      padding: 20px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 12px;
+    }
+    .social-title {
+      font-size: 24px;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+    .social-icon {
+      font-size: 32px;
+      color: var(--black);
+      transition: transform 0.3s, color 0.3s;
+      padding: 16px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 70px;
+      height: 70px;
+      text-decoration: none;
+    }
+    .social-icon:hover {
+      transform: translateY(-3px);
+      color: var(--gold);
+      background: white;
+      box-shadow: 0 5px 15px rgba(201,169,106,0.2);
+    }
+
+    /* Countdown */
+    .countdown{display:flex;gap:12px;align-items:center}
+    .countdown .item{text-align:center;padding:12px;border-radius:8px;background:rgba(0,0,0,0.03);min-width:64px}
+    .countdown .num{font-weight:700;font-size:18px}
+
+    /* Founder note */
+    .founder{
+      margin-top:18px;
+      padding:24px;
+      border-left:4px solid var(--gold);
+      background:rgba(255,255,255,0.55);
+      border-radius:6px;
+      text-align:center
+    }
+    .founder h4{text-align:center}
+
+    /* Footer */
+    footer{margin-top:36px;padding:18px 0;border-top:1px solid rgba(0,0,0,0.04);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+    /* WhatsApp bubble */
+    .wa-bubble{
+      position:fixed;right:18px;bottom:18px;background:var(--black);color:#fff;border-radius:999px;padding:12px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12);z-index:9999}
+    .wa-bubble .badge{background:var(--gold);color:var(--black);font-weight:700;padding:4px 8px;border-radius:999px;font-size:12px}
+
+    /* Letter-by-letter animation */
+    .char{display:inline-block;opacity:0;transform:translateY(8px);}
+    .in-view .char{animation:letterIn 600ms forwards cubic-bezier(.2,.9,.2,1)}
+    @keyframes letterIn{to{opacity:1;transform:none}}
+
+    /* Responsive */
+    @media (min-width: 1201px) {
+      .hero-right {
+        position: sticky;
+        top: 20px;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width:1200px){
+      .hero {
+        flex-direction: column;
+      }
+      .hero-left {
+        width: 100%;
+        margin-bottom: 40px;
+      }
+      .hero-right {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .categories {
+        width: 100%;
+      }
+      .category {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      /* Ensure intro content stays at top */
+      .hero-intro {
+        margin-bottom: 40px;
+      }
+    }
+
+    @media (max-width:900px){
+      .hero{
+        align-items:center;
+        text-align:center;
+        padding: 30px 20px;
+      }
+      .hero-left{
+        gap: 30px;
+      }
+      .hero-intro {
+        margin-bottom: 30px;
+      }
+      .brand{
+        font-size:44px;
+      }
+      .tag{
+        font-size: 22px;
+      }
+      .subtitle{
+        font-size: 16px;
+        padding: 0 20px;
+        max-width: 500px;
+      }
+      .placeholder{
+        flex: 0 0 calc(50% - 12px);
+        height: 325px;
+      }
+      .founder{
+        margin-top:40px;
+      }
+    }
+
+    @media (max-width:750px){
+      .placeholder{
+        flex: 0 0 100%;
+        max-width: none;
+        height: 325px;
+      }
+      .placeholders {
+        gap: 16px;
+      }
+    }
+    
+    @media (max-width:520px){
+      .brand{font-size:36px}
+      .hero{padding:20px}
+      .placeholder{
+        height: 285px;
+      }
+      .category{
+        padding:16px;
+        margin: 0;
+      }
+      .category h4{
+        font-size:18px;
+        margin-bottom:16px
+      }
+      .social-icons{
+        flex-wrap:wrap;
+        gap:15px;
+      }
+      .social-icon{
+        width:60px;
+        height:60px;
+        font-size:24px;
+      }
+    }
+
+    /* Accessibility focus */
+    .placeholder:focus{outline:3px solid rgba(201,169,106,0.25)}
+
+  </style>
+
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <div class="hero-intro">
+          <div class="brand" data-skip-split>
+                  <span class="brand-part">29th</span>
+                  <span class="brand-part brand-part--gap">Avenue</span>
+                </div>
+          <p class="tag spaced-letters">Luxuryyoucanlivein</p>
+          <p class="subtitle">Where streetwear meets sophistication.<br>Crafted for those who seek elegance in every detail</p>
+          <button class="join-waitlist-btn" onclick="scrollToWaitlist()">Join the waitlist</button>
+        </div>
+        
+        <div class="categories" id="categories">
+          <!-- Categories will be generated via JavaScript -->
+        </div>
+      </div>
+
+      <aside class="hero-right card">
+        <h3 class="section-title">Join the Waitlist</h3>
+        <form id="waitlist-form" aria-label="Waitlist form">
+          <!-- <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+          <label for="instagram">Instagram Handle (optional)</label>
+          <input type="text" id="instagram" name="instagram" placeholder="@yourusername"> -->
+
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option>Pioneer 29th Black Tees</option>
+            <option>Jorts 29th</option>
+            <option>29th Midnight Hoodie</option>
+            <option>29th Vintage Cargo Pants</option>
+            <option>29th Explorer Puffer Vest</option>
+            <option>29th Rebel Acid-Wash Tee</option>
+            <option>29th Raw Denim Jacket</option>
+            <option>29th Signature Trucker Cap</option>
+            <option>29th Street Varsity Leather Jacket</option>
+            <option>29th Drift Cropped Tee</option>
+          </select>
+
+          <label for="price">Max Price — <span id="priceLabel">$250</span></label>
+          <div class="slider-wrap">
+            <input type="range" id="price" name="price" min="100" max="1000" value="250">
+          </div>
+
+          <label for="comments">Comments (optional)</label>
+          <textarea id="comments" name="comments" rows="3" placeholder="Any sizing, color or fit notes"></textarea>
+
+          <!-- <button type="submit" style="background:var(--black);color:var(--cream);padding:10px 12px;border-radius:8px;border:none;cursor:pointer">Submit Waitlist</button>
+          <p id="waitlist-status" aria-live="polite" style="margin:6px 0 0 0;font-size:13px;color:var(--muted)"></p>
+        </form>
+
+        <hr style="margin:12px 0"> -->
+
+        <!-- <h4>Become a Resident of the 29th Avenue</h4>
+        <form id="model-form" aria-label="Model application form">
+          <label for="model-name">Full name</label>
+          <input type="text" id="model-name" name="name" placeholder="First Last">
+
+          <label for="model-email">Email</label>
+          <input type="email" id="model-email" name="email" placeholder="you@example.com">
+
+          <label for="model-photo">InstagramRL</label>
+          <input type="url" id="model-photo" name="photo" placeholder="https://www.instagram.com"> -->
+
+          <small style="color:var(--muted)">This will open our Google Form to complete your submission.</small>
+          <button id="model-submit" type="button"
+            onclick="window.open(GOOGLE_FORMS_URL, '_blank')"
+            style="background:transparent;border:1px solid var(--black);padding:8px;border-radius:8px;margin-top:8px;cursor:pointer">
+            Submit Waitlist
+          </button>
+
+        </form>
+
+        
+
+      </aside>
+    </header>
+
+    <main>
+      <section class="social-section">
+        <h3 class="social-title">Follow Us</h3>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/29th___avenue" target="_blank" rel="noopener" class="social-icon">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://x.com/29th__avenue" target="_blank" rel="noopener" class="social-icon">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://snapchat.com/t/LTGHy9Yr" target="_blank" rel="noopener" class="social-icon">
+            <i class="fab fa-snapchat"></i>
+          </a>
+          <a href="https://tiktok.com/" target="_blank" rel="noopener" class="social-icon">
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="founder" id="founder-note">
+        <h4>Founder's Note</h4>
+        <p>Welcome to 29th Avenue. We believe in intentional design and responsible production. Join the waitlist to be first in line for our limited drops and exclusive collaborations.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div style="color:var(--muted)">© 2025 29th Avenue</div>
+      <nav style="display:flex;gap:12px">
+        <a href="#" style="color:var(--muted)">Privacy Policy</a>
+        <a href="#" style="color:var(--muted)">Terms of Service</a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <!-- WhatsApp floating bubble -->
+  <a class="wa-bubble" href="https://wa.me/2349110289355" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <i class="fab fa-whatsapp" style="font-size:18px"></i>
+    <span>Chat with us</span>
+    <span class="badge">New</span>
+  </a>
+
+  <script>
+    /* ------------------
+       Production notes (please update before deployment):
+       - Replace SCRIPT_URL with your deployed Apps Script Web App URL.
+       - Replace GOOGLE_FORM_URL with your actual Google Form link.
+       - Update WhatsApp number in the anchor href.
+       - Replace placeholder images with actual product photos (350x375px, WebP format recommended)
+       - Check CORS and permissions on Apps Script deployment.
+    ------------------ */
+
+   
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzuub5rELJ6sh839wyQRaebPvh0VE4syFdYqsZFLT8mkhH7iQ0aDD9djXwzF1ClDorG/exec'; // deployed Apps Script Web App
+    // Replace this URL with your deployed Google Apps Script Web App URL
+    const GOOGLE_FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSda0BT1adGXWpOG5VYb7LR2Uubo9SPVfeVG_1JmqYhnbdm8Fw/viewform';
+
+    const form = document.getElementById("waitlist-form");
+    
+    /////////////////yr/// Submit form to Google Apps Script as FormData /////////////////
+
+    const Forms = document.forms["submit-to-google-sheet"];
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      var formData = new FormData(Form);
+      
+      fetch(scriptURL, {mathod: "POST", body: formData })
+        .then((response) => {
+          swal("Done", "Submitted Successfully.", "success");
+        })
+        .catch((error) => {
+          swal("Error", "Something went wrong. please try again!", "error");
+        })
+    });
+    
+    // Smooth scroll to waitlist form
+    function scrollToWaitlist() {
+      const waitlistForm = document.getElementById('waitlist-form');
+      waitlistForm.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('name').focus();
+      }, 800);  
+    }
+
+    // Submit form to Google Apps Script as JSON
+  
+    // form.addEventListener("submit", async (e) => {
+    //   e.preventDefault(); // Prevent refresh  
+    //   statusText.textContent = "Submitting...";
+
+    //   // Collect data as JSON (matches your backend)
+    //   const formData = {
+    //     name: form.name.value,
+    //     email: form.email.value,
+    //     instagram: form.instagram.value,
+    //     category: form.category.value,
+    //     price: form.price.value,
+    //     comments: form.comments.value
+    //   };
+  
+    //   try {
+    //     const response = await fetch(SCRIPT_URL, {
+    //       method: "POST",
+    //       headers: {
+    //         "Content-Type": "application/json"  
+    //       },
+    //       body: JSON.stringify(formData)
+    //     });
+  
+    //     const result = await response.json();
+  
+    //     if (result.status === "success") {
+    //       statusText.textContent = "✅ Successfully submitted!";
+    //       form.reset();
+    //     } else {
+    //       statusText.textContent = "❌ Error: " + result.message;
+    //     }
+    //   } catch (error) {
+    //     statusText.textContent = "❌ Network error. Please try again.";
+    //     console.error(error);
+    //   }
+    // });
+
+    // Categories data
+    const categories = [
+      'Pioneer 29th Black Tees','Jorts 29th','29th Midnight Hoodie','29th Vintage Cargo Pants','29th Explorer Puffer Vest','29th Rebel Acid-Wash Tee','29th Raw Denim Jacket','29th Signature Trucker Cap','29th Street Varsity Leather Jacket','29th Drift Cropped Tee'
+    ];
+
+    // Get image path for product views
+    function getProductImage(category, view) {
+      // Convert category name to lowercase and handle special cases
+      const slug = category.toLowerCase().replace(/\s+/g, '-');
+      return `images/${slug}-${view.toLowerCase()}.webp`;
+    }
+
+    // Function to handle image loading errors
+    function handleImageError(img) {
+      const w = 350, h = 375;
+      const color = '#e9dfc8';
+      const category = img.getAttribute('data-category');
+      const view = img.getAttribute('data-view');
+      
+      // Create fallback SVG
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>
+        <rect width='100%' height='100%' fill='${color}'/>
+        <text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' fill='#6b665c' font-family='Georgia, serif' font-size='24'>${category}</text>
+        <text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='#6b665c' font-family='Georgia, serif' font-size='18'>${view} View</text>
+        <text x='50%' y='70%' dominant-baseline='middle' text-anchor='middle' fill='#6b665c' font-family='Georgia, serif' font-size='14'>Image coming soon</text>
+      </svg>`;
+      
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // Render categories with front/back views
+    const categoriesEl = document.getElementById('categories');
+    categories.forEach(cat => {
+      const box = document.createElement('div');
+      box.className = 'category';
+      
+      const h = document.createElement('h4');
+      h.textContent = cat;
+      box.appendChild(h);
+      
+      const placeholders = document.createElement('div');
+      placeholders.className = 'placeholders';
+      
+      ['Front', 'Back'].forEach(view => {
+        const p = document.createElement('button');
+        p.className = 'placeholder';
+        p.type = 'button';
+        p.setAttribute('aria-pressed', 'false');
+        // Manually specify image src and alt for each category and view
+        let imgSrc = '';
+        let imgAlt = '';
+        if (cat === 'Pioneer 29th Black Tees' && view === 'Front') {
+          imgSrc = 'images/29th_avenue.webp';
+          imgAlt = 'Jackets front view';
+        } else if (cat === 'Pioneer 29th Black Tees' && view === 'Back') {
+          imgSrc = 'images/black.webp';
+          imgAlt = 'Jackets back view';
+        } else if (cat === 'Jorts 29th' && view === 'Front') {
+          imgSrc = 'images/dresses-front.webp';
+          imgAlt = 'Hoodies front view';
+        } else if (cat === 'Jorts 29th' && view === 'Back') {
+          imgSrc = 'images/jewelry-front.webp';
+          imgAlt = 'Hoodies back view';
+        } else if (cat === '29th Midnight Hoodie' && view === 'Front') {
+          imgSrc = 'images/29th_avenue_shirt.webp';
+          imgAlt = 'T-Shirts front view';
+        } else if (cat === '29th Midnight Hoodie' && view === 'Back') {
+          imgSrc = 'images/29th_Ave.webp';
+          imgAlt = 'T-Shirts back view';
+        } else if (cat === '29th Vintage Cargo Pants' && view === 'Front') {
+          imgSrc = 'images/29th_avenue.webp';
+          imgAlt = 'Pants front view';
+        } else if (cat === '29th Vintage Cargo Pants' && view === 'Back') {
+          imgSrc = 'images/black.webp';
+          imgAlt = 'Pants back view';
+        } else if (cat === '29th Explorer Puffer Vest' && view === 'Front') {
+          imgSrc = 'images/29th_avenue_shirt.webp';
+          imgAlt = 'Shorts front view';
+        } else if (cat === '29th Explorer Puffer Vest' && view === 'Back') {
+          imgSrc = 'images/black.webp';
+          imgAlt = 'Shorts back view';
+        } else if (cat === '29th Rebel Acid-Wash Tee' && view === 'Front') {
+          imgSrc = 'images/edited_shirts_avengeance.webp';
+          imgAlt = 'Dresses front view';
+        } else if (cat === '29th Rebel Acid-Wash Tee' && view === 'Back') {
+          imgSrc = 'images/29th_Ave';
+          imgAlt = 'Dresses back view';
+        } else if (cat === '29th Raw Denim Jacket' && view === 'Front') {
+          imgSrc = 'images/edited_shirts_avengeance.webp';
+          imgAlt = 'Skirts front view';
+        } else if (cat === '29th Raw Denim Jacket' && view === 'Back') {
+          imgSrc = 'images/black.webp';
+          imgAlt = 'Skirts back view';
+        } else if (cat === '29th Signature Trucker Cap' && view === 'Front') {
+          imgSrc = 'images/black.webp';
+          imgAlt = 'Footwear front view';
+        } else if (cat === '29th Signature Trucker Cap' && view === 'Back') {
+          imgSrc = 'images/29th_Ave.webp';
+          imgAlt = 'Footwear back view';
+        } else if (cat === '29th Street Varsity Leather Jacket' && view === 'Front') {
+          imgSrc = 'images/29th_avenue_shirt.webp';
+          imgAlt = 'Bags front view';
+        } else if (cat === '29th Street Varsity Leather Jacket' && view === 'Back') {
+          imgSrc = 'images/29th_Ave.webp';
+          imgAlt = 'Bags back view';
+        } else if (cat === '29th Drift Cropped Tee' && view === 'Front') {
+          imgSrc = 'images/jewelry-front.webp';
+          imgAlt = 'Jewelry front view';
+        } else if (cat === '29th Drift Cropped Tee' && view === 'Back') {
+          imgSrc = 'images/29th_avenue_shirt.webp';
+          imgAlt = 'Jewelry back view';
+        }
+        // Build fallback paths (webp, jpg, png) based on the chosen imgSrc
+        const baseNoExt = imgSrc.replace(/\.[^.]+$/, '');
+        const webpPath = baseNoExt + '.webp';
+        const jpgPath = baseNoExt + '.jpg';
+        const pngPath = baseNoExt + '.png';
+
+        p.innerHTML = `
+          <picture>
+            <source type="image/webp" srcset="${webpPath}">
+            <source type="image/jpeg" srcset="${jpgPath}">
+            <img src="${imgSrc}" 
+                 alt="${imgAlt}" 
+                 loading="lazy"
+                 width="350"
+                 height="375"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+          </picture>
+          <span class='label'>${view} View</span>
+        `;
+        
+        // Click handler for selection
+        p.addEventListener('click', () => {
+          const wasSelected = p.classList.contains('selected');
+          // Deselect other views in same category
+          placeholders.querySelectorAll('.placeholder').forEach(pl => {
+            pl.classList.remove('selected');
+            pl.setAttribute('aria-pressed', 'false');
+          });
+          // Toggle this view
+          if (!wasSelected) {
+            p.classList.add('selected');
+            p.setAttribute('aria-pressed', 'true');
+          }
+        });
+        
+        // Touch handling for mobile
+        let touchStartX = null;
+        let touchMoved = false;
+        p.addEventListener('touchstart', (e) => {
+          touchStartX = e.touches[0].clientX;
+          touchMoved = false;
+        }, {passive: true});
+        
+        p.addEventListener('touchmove', (e) => {
+          if (touchStartX !== null) {
+            const dx = Math.abs(e.touches[0].clientX - touchStartX);
+            if (dx > 10) touchMoved = true;
+          }
+        }, {passive: true});
+        
+        p.addEventListener('touchend', (e) => {
+          if (!touchMoved) p.click();
+          touchStartX = null;
+          touchMoved = false;
+        });
+        
+        placeholders.appendChild(p);
+      });
+      
+      box.appendChild(placeholders);
+      categoriesEl.appendChild(box);
+    });
+
+    // Price slider live label
+    const price = document.getElementById('price');
+    const priceLabel = document.getElementById('priceLabel');
+    price.addEventListener('input', () => { 
+      priceLabel.textContent = '$' + price.value; 
+    });
+
+    // Waitlist form submit with email confirmation
+    const waitlistForm = document.getElementById('waitlist-form');
+    const status = document.getElementById('waitlist-status');
+    waitlistForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = 'Sending...';
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        instagram: document.getElementById('instagram').value,
+        category: document.getElementById('category').value,
+        price: document.getElementById('price').value,
+        comments: document.getElementById('comments').value
+      };
+
+      try {
+        const resp = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'cors',
+          cache: 'no-cache',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        const j = await resp.json();
+        if(j.status === 'success'){
+          status.textContent = 'Thanks — you are on the waitlist. Check your email for confirmation.';
+          // In production: trigger email send via backend
+          waitlistForm.reset();
+          priceLabel.textContent = '$250';
+        } else {
+          status.textContent = 'Received (local). In production, ensure SCRIPT_URL is set.';
+        }
+      } catch(err) {
+        console.error(err);
+        status.textContent = 'Unable to send — saved locally.';
+        const queue = JSON.parse(localStorage.getItem('waitlistQueue')||'[]');
+        queue.push(data);
+        localStorage.setItem('waitlistQueue', JSON.stringify(queue));
+      }
+    });
+
+    // Model form: open Google Form
+    document.getElementById('model-submit').addEventListener('click', () => {
+      window.open(GOOGLE_FORM_URL, '_blank');
+      alert('You will be redirected to the Google Form to complete your model application.');
+    });
+
+    // Countdown to December 1, 2025
+    function updateCountdown(){
+      const target = new Date('2025-12-01T00:00:00Z');
+      const now = new Date();
+      let diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000*60*60*24));
+      diff -= days*(1000*60*60*24);
+      const hours = Math.floor(diff/(1000*60*60));
+      diff -= hours*(1000*60*60);
+      const mins = Math.floor(diff/(1000*60));
+      diff -= mins*(1000*60);
+      const secs = Math.floor(diff/1000);
+      
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Letter animations
+    function splitLetters(root){
+      // skip elements that explicitly request no-splitting
+      const elements = root.querySelectorAll('h3, h4, .tag, .section-title');
+      elements.forEach((el,sectionIndex) => {
+        if(el.dataset.split || el.dataset.skipSplit || el.closest('[data-skip-split]')) return;
+        el.dataset.split = '1';
+        const text = el.textContent.trim();
+        el.textContent = '';
+        const frag = document.createDocumentFragment();
+        for(let i=0; i<text.length; i++){
+          const ch = document.createElement('span');
+          ch.className = 'char';
+          ch.textContent = text[i];
+          ch.style.animationDelay = (i*30 + sectionIndex*150) + 'ms';
+          frag.appendChild(ch);
+        }
+        el.appendChild(frag);
+      });
+    }
+    splitLetters(document);
+
+    // Intersection observer for animations
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, {threshold: 0.15});
+
+    document.querySelectorAll('h3, h4, .tag, .section-title').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
